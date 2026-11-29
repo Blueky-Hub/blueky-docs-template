@@ -7,6 +7,7 @@ docs.config.json          languages, doc sets, navigation tree (parents, order),
 src/<lang>/<page>.md      one file per page, flat (no folders); the same file name in two languages = translations
 assets/<name>.png         images and videos, referenced as /assets/<name>.png
 scripts/validate.mjs      checks the repo before you commit
+.agent/                   rules, the write-docs skill and workflows for AI agents (Antigravity, Claude Code via CLAUDE.md)
 ```
 
 ## Write a page
@@ -38,9 +39,9 @@ Notes (`::: note`), steps, tabs, cards, accordions, video, tables, code with a l
 
 - **Pull**: the site asks GitHub for the newest commit (one cheap request; nothing changed = nothing happens), downloads the repo once when there is a new commit, and writes only the pages whose file changed. Images are added to the Media Library once.
 - **Push**: pages edited in WordPress (and new ones), the navigation tree and the images they use go back as **one commit**. Only published pages are pushed.
-- **Conflict** (same page edited on both sides since the last sync): `"conflict"` in `docs.config.json` decides: `wp` (default) the site wins on push and your version stays in git history, `repo` the repo wins, `skip` keep both and report.
+- **Conflict** (same page, or the same place in the tree, changed on both sides since the last sync): `"conflict"` in `docs.config.json` decides: `repo` (recommended with AI agents) GitHub wins and the overwritten site version is kept as a draft in WordPress for comparison, `wp` the site wins and your version stays in git history, `skip` keep both and report. Marketing editing in WordPress is therefore safe: nothing is lost either way.
 - Renaming a file (`git mv`) keeps the page: same content or same `title` is recognised as a rename. Rename it in every language folder and update its key in `docs.config.json` in the same commit.
 - Deleting a file: depending on the site setting the page is moved to the WordPress trash by itself (restorable, with safety limits) or waits for a button.
 - Nothing is permanently deleted automatically. Delete a page in one place, then use the button in *GitHub sync…* to finish on the other side: a file you removed here lets you move the page to the WordPress trash; a page you trashed on the site lets you delete its file here.
 
-Set it up in WordPress: **Docs → Tree → GitHub sync…** (repo, optional token for pushing, schedule, webhook).
+Set it up in WordPress: **Blueky → Settings → Docs settings** (repo, optional token for pushing, schedule, webhook).

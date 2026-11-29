@@ -2,6 +2,8 @@
 
 You write documentation in this repo. A WordPress site (Blueky Docs) syncs with it in both directions, so follow the format exactly.
 
+Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the `write-docs` skill (`skills/write-docs/SKILL.md`) and workflows `/add-page`, `/rename-page`, `/validate`. `CLAUDE.md` points here for Claude Code.
+
 ## Rules
 
 - One page = one file `src/<lang>/<page>.md`. File name `a-z0-9-` only, no folders. The same name in `src/vi/` and `src/en/` makes the two files translations of one page.

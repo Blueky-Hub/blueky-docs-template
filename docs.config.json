@@ -1,7 +1,7 @@
 {
   "languages": ["vi", "en"],
   "default": "vi",
-  "conflict": "wp",
+  "conflict": "repo",
   "sets": [
     {
       "slug": "bat-dau",
