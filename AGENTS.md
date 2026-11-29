@@ -17,7 +17,7 @@ Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the
 
 ## Syntax
 
-Standard Markdown plus these (the site turns them into blocks and back):
+The **complete reference with an example for every block** is `.agent/skills/write-docs/references/markdown-syntax.md`: read it before writing. Summary (the site turns these into blocks and back):
 
 | You write | You get |
 |---|---|

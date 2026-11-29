@@ -5,7 +5,7 @@ description: Write, edit, translate, rename or remove pages in this docs repo so
 
 # Write docs
 
-Read `AGENTS.md` first for the syntax (callouts, steps, tabs, cards, tables, video, footnotes). This skill is the working procedure.
+Read `AGENTS.md` for the rules and **`references/markdown-syntax.md` (next to this file) for the complete syntax**: frontmatter, callouts, banner, steps, tabs, cards, accordion, status card, video, playlist, album, tree, prompt, tables, footnotes, inline badges and the icon names. Every example in it has been checked to convert into the right blocks. This skill is the working procedure.
 
 ## Before you write
 1. `git pull`. The site may have pushed edits from marketing ("docs: sync from WordPress").
