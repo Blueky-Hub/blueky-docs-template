@@ -8,7 +8,7 @@ Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the
 
 - One page = one file `src/<lang>/<page>.md`. File name `a-z0-9-` only, no folders. The same name in `src/vi/` and `src/en/` makes the two files translations of one page.
 - Every file starts with frontmatter with at least `title`. Add `description` (one sentence, also used for SEO) and `icon` when useful. The page title is the H1: start the body at `##`.
-- New page → also add it to `docs.config.json` (inside the right set; nest children with `{ "page": "key", "pages": [...] }`). A page missing from the tree lands at the top level without a set.
+- New page → also add it to `docs.config.json` (inside the right set; nest children with `{ "page": "key", "pages": [...] }`). A page missing from the tree lands at the top level without a set. **A page that has children is a group**: it only groups them. Keep its body empty (frontmatter only), never link to it, never put content in it. Real overview content goes in a normal first child page.
 - Images go in `assets/`, referenced as `![Alt text](/assets/file-name.png)`. Always write alt text. Keep files under 10 MB. An image already imported by the site is not re-imported when only the bytes change under the same name unless the repo file differs: prefer a new file name for a new picture.
 - Write in the language of the folder. Keep terms and product names identical across languages. If you add a page in one language, say whether the other language is still missing.
 - Do not change `docs.config.json` keys you were not asked to change (`languages`, `default`, `conflict`, set `slug` and `title`).

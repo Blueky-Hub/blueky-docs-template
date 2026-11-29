@@ -29,7 +29,8 @@ const walk = (pages, parent, set) => {
     const key = typeof p === 'string' ? p : p.page;
     if (!/^[a-z0-9][a-z0-9-]*$/.test(key || '')) { err(`nav: "${key}" is not a valid key (a-z, 0-9, -)`); continue; }
     if (nav.has(key)) { err(`nav: "${key}" appears twice`); continue; }
-    nav.set(key, { parent, set });
+    const isGroup = typeof p !== 'string' && Array.isArray(p.pages) && p.pages.length > 0;
+    nav.set(key, { parent, set, group: isGroup });
     if (typeof p !== 'string') walk(p.pages, key, set);
   }
 };
@@ -42,6 +43,7 @@ for (const s of cfg.sets || []) {
 // Ngưỡng khớp .agent/skills/blueky-write-docs/references/seo-and-quality.md.
 const seen = { title: new Map(), description: new Map() };
 const linked = new Set();
+const linkedTo = [];
 const quality = (l, f, key, fmText, body) => {
   const at = `src/${l}/${f}`;
   const field = (name) => {
@@ -60,6 +62,13 @@ const quality = (l, f, key, fmText, body) => {
   dup('title', title);
   dup('description', desc);
   for (const m of body.matchAll(/\]\(([a-z0-9][a-z0-9-]*)(?:#[^)]*)?\)/g)) if (m[1] !== key) linked.add(m[1]);
+  // (link tới một nhóm: kiểm ở cuối, vì nhóm chưa chắc đã đọc xong)
+  for (const m of body.matchAll(/\]\(([a-z0-9][a-z0-9-]*)(?:#[^)]*)?\)/g)) linkedTo.push([at, m[1]]);
+  // Trang cha có trang con là NHÓM: chỉ gom nhóm, thân bài để trống (không link ở sidebar, không vào sitemap, mở URL thì chuyển sang trang con đầu).
+  if (nav.get(key)?.group) {
+    if (body.trim()) warns.push(`${at}: "${key}" has child pages, so it is a group and its body must stay empty (keep only title / description / icon). Put real content in a child page`);
+    return;
+  }
   if (status !== 'publish') return;
   if (title.length < 20 || title.length > 60) warns.push(`${at}: title is ${title.length} characters (aim for 20 to 60)`);
   if (!desc) warns.push(`${at}: no description (70 to 160 characters, used for SEO)`);
@@ -115,8 +124,12 @@ for (const l of langs.filter((x) => x !== (cfg.default || langs[0]))) {
 const defLang = cfg.default || langs[0];
 for (const key of files[defLang] || []) {
   const top = nav.get(key) && !nav.get(key).parent;
+  if (nav.get(key)?.group) continue; // nhóm không có nội dung, không ai cần trỏ tới
   if (!linked.has(key) && !top && files[defLang].size > 1) warns.push(`src/${defLang}/${key}.md: no other page links to it (orphan)`);
 }
+
+// Link tới một nhóm: nhóm không có trang riêng (URL chuyển sang trang con đầu), nên trỏ thẳng tới trang con.
+for (const [at, k] of linkedTo) if (nav.get(k)?.group) warns.push(`${at}: links to "${k}", which is a group (no page of its own). Link to the child page you mean`);
 
 // brief.md: phạm vi và kho bài phải khớp docs.config.json.
 const briefPath = join(root, 'brief.md');

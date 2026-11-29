@@ -23,6 +23,7 @@ Files you work with:
 ## 2. Plan the page
 - **One page, one intent.** If you can state the page in one sentence ("how to install X on Windows"), go on. If it needs "and", it is two pages.
 - Pick the **page type** (concept, how-to, tutorial, reference, troubleshooting) and use its outline from `references/page-types.md`.
+- A parent with children is a **group** (empty body, only groups, never linked). Content for a section goes in a normal page, listed as the first child.
 - Pick the **set** and the **parent** from the brief's Sections. A new page must fit one; if none fits, ask before creating a set.
 - Pick the **key** (file name): short, lowercase, `a-z0-9-`, the main keyword, **identical in every language**.
 - Look for an existing page that already covers it. Extend that page instead of creating a near-duplicate.

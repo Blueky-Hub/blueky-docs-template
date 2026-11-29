@@ -10,7 +10,7 @@ This repo is synced two ways with a WordPress site (Blueky Docs). Full syntax an
 - `brief.md` limits scope and terms: do not document what it puts out of scope. No brief yet: use the `blueky` skill. For pages use `blueky-write-docs`; to compare with the product use `blueky-audit-docs`.
 - One page = one file: `src/<lang>/<page>.md`. File name `a-z0-9-` only, no folders. The same file name in `src/vi/` and `src/en/` = the two translations of one page.
 - Frontmatter first, with `title` (required) and a one-sentence `description`. The title is the H1: start the body at `##`.
-- Every page must be listed in `docs.config.json` (`sets[].pages`, nested for children). Keys there are file names without `.md`.
+- Every page must be listed in `docs.config.json` (`sets[].pages`, nested for children). Keys there are file names without `.md`. A page with children is a **group**: frontmatter only, empty body, never linked (link its children). Overview content goes in a normal first child.
 - Images go in `assets/`, referenced as `![Alt text](/assets/name.png)`. Always write alt text. Under 10 MB.
 - Link to another page with `[text](page-key)`, never with a site URL.
 - Write each file in its folder's language. Say which translation is missing when you add a page in only one language.

@@ -21,6 +21,6 @@ Tài liệu viết cho người chưa từng dùng sản phẩm. Nếu đã quen
 ## Bước tiếp theo
 
 ::: cards 2
-- [Cài đặt](cai-dat) {download} — Chọn Windows hoặc macOS
 - [Cài trên Windows](cai-dat-windows) {cpu} — Tải về và chạy bộ cài
+- [Cài trên macOS](cai-dat-mac) {package} — Kéo ứng dụng vào Applications
 :::

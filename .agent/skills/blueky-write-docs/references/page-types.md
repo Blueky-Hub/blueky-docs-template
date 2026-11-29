@@ -37,11 +37,11 @@ Minimum **150 words**.
 2. Under each: cause in one line, then numbered fix steps, then how to confirm.
 3. Last section: how to get help (link), with what to include in the report.
 
-## Overview or index page (a set landing page)
-Minimum **80 words** of intro plus the navigation.
-1. 2 or 3 sentences about what the section covers and who it is for.
-2. A `::: cards` block linking each child page with `[](page-key)`, an icon and one line each.
-3. Do not repeat the content of the children.
+## Group (a parent that only groups)
+No body, no word minimum. A page that has children in `docs.config.json` is a **group**: it only groups its children in the sidebar.
+1. The file keeps frontmatter only (`title`, `description`, `icon`) and an empty body. The site treats it as a label: no link in the sidebar (click opens or closes the branch), no page in the sitemap, and its URL redirects to the first child.
+2. Never put content in a group and never link to it from other pages: link to the child you mean.
+3. Need a real landing or overview page for a section? Make it a normal page that is the **first child** (for example `overview`), with the intro and a `::: cards` block linking the other children (minimum 80 words).
 
 ## FAQ
 Minimum **150 words**. One `::: details Question` per question, answer in 2 to 4 sentences, link to the full page. Only questions readers actually ask: no invented ones.
