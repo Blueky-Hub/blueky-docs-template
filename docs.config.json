@@ -1,0 +1,15 @@
+{
+  "languages": ["vi", "en"],
+  "default": "vi",
+  "conflict": "wp",
+  "sets": [
+    {
+      "slug": "bat-dau",
+      "title": { "vi": "Bắt đầu", "en": "Get started" },
+      "pages": [
+        "gioi-thieu",
+        { "page": "cai-dat", "pages": ["cai-dat-windows", "cai-dat-mac"] }
+      ]
+    }
+  ]
+}
