@@ -1,19 +1,26 @@
 ---
-title: Introduction
-description: This guide gets you started in a few minutes.
+title: Introduction to this guide
+description: A short guide to what the product does, who it is for and where to go next, so you can get started in a few minutes.
 icon: book
 ---
 
 ## What you will be able to do
 
-A short opening that says what the reader gets.
+This guide takes you from nothing to a working setup. You will install the app, open it for the first time and learn where the main features live. Each page has one goal, a short list of steps and a way to check that it worked, so you can stop at any point and come back later without losing your place.
 
-::: note Tip
-One file per page in `src/en/`. The Vietnamese version with the same file name lives in `src/vi/`.
+::: note Sample content
+This is a sample page. Run the `blueky` skill to describe your product in `brief.md`, then replace these pages with real ones using `blueky-write-docs`.
 :::
+
+![Main screen of the app](/assets/man-hinh-chinh.png)
+
+## Who it is for
+
+The guide is written for people who have never used the product before. If you already know your way around, jump straight to the install page for your system and skip the rest.
 
 ## Next steps
 
 ::: cards 2
-- [Install](cai-dat) {download} — Install on Windows or macOS
+- [Install](cai-dat) {download} — Choose Windows or macOS
+- [Install on Windows](cai-dat-windows) {cpu} — Download and run the installer
 :::

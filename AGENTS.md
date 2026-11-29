@@ -2,7 +2,7 @@
 
 You write documentation in this repo. A WordPress site (Blueky Docs) syncs with it in both directions, so follow the format exactly.
 
-Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the `write-docs` skill (`skills/write-docs/SKILL.md`) and workflows `/add-page`, `/rename-page`, `/validate`. `CLAUDE.md` points here for Claude Code.
+Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the skills `blueky` (brief), `blueky-write-docs` (write, translate, SEO) and `blueky-audit-docs` (product vs docs) and workflows `/brief`, `/add-page`, `/rename-page`, `/validate`, `/audit-docs`. `CLAUDE.md` points here for Claude Code.
 
 ## Rules
 
@@ -17,7 +17,7 @@ Ready-made agent setup in `.agent/`: always-on rules (`rules/docs-repo.md`), the
 
 ## Syntax
 
-The **complete reference with an example for every block** is `.agent/skills/write-docs/references/markdown-syntax.md`: read it before writing. Summary (the site turns these into blocks and back):
+The **complete reference with an example for every block** is `.agent/skills/blueky-write-docs/references/markdown-syntax.md`: read it before writing. Summary (the site turns these into blocks and back):
 
 | You write | You get |
 |---|---|

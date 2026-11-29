@@ -6,9 +6,20 @@ Public documentation, kept in sync with a WordPress site running the **Blueky Do
 docs.config.json          languages, doc sets, navigation tree (parents, order), conflict policy
 src/<lang>/<page>.md      one file per page, flat (no folders); the same file name in two languages = translations
 assets/<name>.png         images and videos, referenced as /assets/<name>.png
-scripts/validate.mjs      checks the repo before you commit
-.agent/                   rules, the write-docs skill and workflows for AI agents (Antigravity, Claude Code via CLAUDE.md)
+brief.md                  scope, readers, features, terms, product sources (fill it with the blueky skill)
+scripts/validate.mjs      checks the repo before you commit (structure, SEO, thin content)
+.agent/                   rules, the blueky skills and workflows for AI agents (Antigravity, Claude Code via CLAUDE.md)
 ```
+
+## Skills for AI agents
+
+| Skill | Use it to |
+|---|---|
+| `blueky` | Create `brief.md` step by step: product, main features, big sections, scope, terms, product sources |
+| `blueky-write-docs` | Write, update, translate or restructure pages with the right blocks, SEO titles and descriptions, no thin content |
+| `blueky-audit-docs` | Compare the product with the docs and list what is out of date (missing, wrong, translation drift) |
+
+They live in `.agent/skills/` (Antigravity and others) and `.claude/skills/` (Claude Code). Start with `blueky`.
 
 ## Write a page
 

@@ -5,8 +5,9 @@ description: Rules for writing and editing pages in this docs repo (synced with 
 
 # Docs repo rules
 
-This repo is synced two ways with a WordPress site (Blueky Docs). Full syntax and an example for every block: `.agent/skills/write-docs/references/markdown-syntax.md` (rules and summary: `AGENTS.md`). The short version:
+This repo is synced two ways with a WordPress site (Blueky Docs). Full syntax and an example for every block: `.agent/skills/blueky-write-docs/references/markdown-syntax.md` (rules and summary: `AGENTS.md`). The short version:
 
+- `brief.md` limits scope and terms: do not document what it puts out of scope. No brief yet: use the `blueky` skill. For pages use `blueky-write-docs`; to compare with the product use `blueky-audit-docs`.
 - One page = one file: `src/<lang>/<page>.md`. File name `a-z0-9-` only, no folders. The same file name in `src/vi/` and `src/en/` = the two translations of one page.
 - Frontmatter first, with `title` (required) and a one-sentence `description`. The title is the H1: start the body at `##`.
 - Every page must be listed in `docs.config.json` (`sets[].pages`, nested for children). Keys there are file names without `.md`.
